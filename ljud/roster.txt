@@ -1,0 +1,38 @@
+# Bygg ordet — meningar som spelas in hos Shipholm (en per rad, # = kommentar)
+Bygg ordet!
+Solen. Bygg ordet!
+Katten. Bygg ordet!
+Bilen. Bygg ordet!
+Huset. Bygg ordet!
+Fisken. Bygg ordet!
+Bollen. Bygg ordet!
+Hästen. Bygg ordet!
+Musen. Bygg ordet!
+Blomman. Bygg ordet!
+Stjärnan. Bygg ordet!
+Solen
+Katten
+Bilen
+Huset
+Fisken
+Bollen
+Hästen
+Musen
+Blomman
+Stjärnan
+sol
+en
+katt
+bil
+hus
+et
+fisk
+boll
+häst
+mus
+blomm
+an
+stjärn
+Nästan. Prova igen.
+Rätt!
+Bra jobbat! Alla ord är byggda.
