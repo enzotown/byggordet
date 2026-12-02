@@ -308,36 +308,25 @@ const RITA = {
     el(-11, -10, 11, 8, 'rgba(255,255,255,.45)');
   },
   häst() {
-    // kropp
-    el(-6, 14, 28, 16, '#b98a58');
-    // ben
+    // a horse from the side: four long legs with hooves, a long neck, a long head with an ear, a mane and a tail
+    ctx.strokeStyle = '#7d5730'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-30, 2); ctx.quadraticCurveTo(-44, 10, -40, 30); ctx.stroke();
     ctx.fillStyle = '#a2764a';
-    rr(-24, 24, 8, 20, 3); ctx.fill();
-    rr(-6, 26, 8, 18, 3); ctx.fill();
-    rr(12, 24, 8, 20, 3); ctx.fill();
-    // hals och huvud
+    [-26, -16, 12, 22].forEach(x => { rr(x, 14, 7, 28, 3); ctx.fill(); });
+    ctx.fillStyle = '#5b4030';
+    [-26, -16, 12, 22].forEach(x => { rr(x - 1, 38, 9, 6, 2); ctx.fill(); });
+    el(-2, 10, 30, 14, '#b98a58');
     ctx.beginPath();
-    ctx.moveTo(8, 6); ctx.quadraticCurveTo(16, -18, 26, -28);
-    ctx.lineTo(40, -20); ctx.quadraticCurveTo(30, 0, 26, 16);
-    ctx.closePath(); ctx.fillStyle = '#c29259'; ctx.fill();
-    // nos
-    ctx.beginPath();
-    ctx.ellipse(36, -22, 12, 9, -0.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#c99a60'; ctx.fill();
-    // man
-    ctx.strokeStyle = '#7d5730'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-    for (let i = 0; i < 4; i++) {
-      ctx.beginPath();
-      ctx.moveTo(12 + i * 5, -6 - i * 4);
-      ctx.quadraticCurveTo(2 + i * 4, -2 - i * 3, 6 + i * 3, 6 - i * 3);
-      ctx.stroke();
-    }
-    // öga och mun
-    el(38, -26, 2.6, 2.8, COL.ink);
-    el(46, -18, 2, 2.6, '#6b4a2a');
-    // svans
+    ctx.moveTo(14, 2); ctx.lineTo(22, -26); ctx.lineTo(34, -26); ctx.lineTo(30, 10); ctx.closePath();
+    ctx.fillStyle = '#b98a58'; ctx.fill();
+    ctx.save(); ctx.translate(32, -26); ctx.rotate(0.55);
+    rr(-7, -8, 28, 15, 7); ctx.fillStyle = '#c29259'; ctx.fill();
+    ctx.restore();
+    tri([22, -30], [24, -44], [30, -32], '#a2764a');
     ctx.strokeStyle = '#7d5730'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(-32, 8); ctx.quadraticCurveTo(-46, 16, -40, 34); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(22, -32); ctx.quadraticCurveTo(14, -16, 12, 2); ctx.stroke();
+    el(32, -26, 2.6, 2.8, COL.ink);
+    el(46, -12, 1.8, 2.2, '#6b4a2a');
   },
   mus() {
     ctx.strokeStyle = '#b9aeb2'; ctx.lineWidth = 4; ctx.lineCap = 'round';
