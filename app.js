@@ -81,6 +81,7 @@ function layout() {
   L.cardW = L.portrait ? Math.min(W * 0.70, H * 0.38, 420) : Math.min(W * 0.32, H * 0.40, 330);
   L.cardH = L.cardW * 0.92;
   L.cardY = L.portrait ? Math.max(58, H * 0.072) : Math.max(14, H * 0.026);
+  if (L.cx - L.cardW / 2 < 84) L.cardY = Math.max(L.cardY, 84);   // nedanför Kottens hörn (80 × 80)
   L.cardBot = L.cardY + L.cardH;
 
   // brickor och rutor
@@ -382,7 +383,9 @@ function drawBg() {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
   // sol uppe till vänster
-  el(W * 0.10, H * 0.09, Math.min(W, H) * 0.055, Math.min(W, H) * 0.055, 'rgba(255,231,150,.75)');
+  // (till höger om Kottens hörn, 80 × 80 uppe till vänster)
+  const sunR = Math.min(W, H) * 0.055;
+  el(Math.max(W * 0.10, 84 + sunR), H * 0.09, sunR, sunR, 'rgba(255,231,150,.75)');
 
   // kullar
   ctx.fillStyle = '#c2e0ae';
