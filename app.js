@@ -85,7 +85,7 @@ function layout() {
   L.cardBot = L.cardY + L.cardH;
 
   // brickor och rutor
-  L.tileW = L.portrait ? Math.min(W * 0.34, L.cardW * 0.47) : Math.min(W * 0.20, L.cardW * 0.50);
+  L.tileW = L.portrait ? Math.min(W * 0.34, L.cardW * 0.47, (W - 16) / 3.75) : Math.min(W * 0.20, L.cardW * 0.50);
   L.tileH = L.tileW * 0.60;
   L.gap = Math.max(12, L.tileW * 0.14);
   L.slotY = L.cardBot + (L.portrait ? H * 0.032 : H * 0.026);
