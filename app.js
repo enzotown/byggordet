@@ -11,6 +11,11 @@
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 
+/* Skolappar's snippet (class mode): one game of six words is a round; its result is the share
+   of the words built without a wrong tile. */
+const report = (name, value) => window.skolappar?.event(name, value);
+let utanFel = 0, felIOrdet = false;
+
 const COL = {
   ink: '#3f3a34', dim: '#7d766c', cream: '#fffaf3', paper: '#fffdf7',
   sky1: '#bfe3ef', sky2: '#e6f3e4', grass: '#a8cf8e', grassD: '#8bbb74', moss: '#c8e2b0',
@@ -641,6 +646,8 @@ function start() {
   G.rundor = shuffle(ORD).slice(0, RUNDOR);
   G.runda = 0; G.stjarnor = 0; G.byggda = []; G.screen = 'spel'; G.pop = -9;
   G.conf = []; G.dans = 0;
+  utanFel = 0;
+  report('round_start');
   nyRunda();
 }
 
@@ -648,6 +655,7 @@ function nyRunda() {
   const r = rundaNu();
   G.slots = [null, null];
   G.next = 0; G.drag = null; G.fel = 0; G.hint = -9; G.until = 0;
+  felIOrdet = false;
   const ratt = r.stav.map((s, i) => ({ text: s, i: i }));
   const andra = ALLA_STAV.filter(s => r.stav.indexOf(s) < 0);
   const lock = andra[Math.floor(Math.random() * andra.length)];
@@ -676,6 +684,7 @@ function place(t) {
     const r = rundaNu();
     G.stjarnor = Math.min(RUNDOR, G.stjarnor + 1);
     G.byggda.push(r);
+    if (!felIOrdet) utanFel++;
     G.until = G.t + 2.5;
     SND.win();
     for (let i = 0; i < 18; i++) {
@@ -694,6 +703,8 @@ function slots_left() { return 2 - G.next; }
 
 function wrong(t) {
   G.fel++;
+  felIOrdet = true;
+  report('hint');
   t.shake = G.t;
   t.x = t.hx; t.y = t.hy;
   SND.fel();
@@ -709,6 +720,7 @@ function nasta() {
   } else {
     G.screen = 'fest';
     G.dans = G.t;
+    report('round_done', Math.round(100 * utanFel / G.rundor.length));
     SND.win();
     speak('Bra jobbat! Alla ord är byggda.', true);
     for (let i = 0; i < 30; i++) {
